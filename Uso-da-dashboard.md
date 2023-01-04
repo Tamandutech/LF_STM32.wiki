@@ -38,4 +38,36 @@ A função de cada um dos parâmetros será descrita abaixo separando-os por cla
 
 **thresholdLongCurve** - Caso o trecho da pista seja uma curva qual o comprimento ela deve ter para ser considerada uma curva longa. (unidade de medida pulsos do encoder) 
 
-**thresholdMediumCurve** - Caso o trecho da pista seja uma curva qual tamanho ela deve ter para ser considerada uma curva média, caso o comprimento do trecho seja menor que esse valor então ele será considerado uma curva curta. (unidade de medida pulsos do encoder) 
+**thresholdMediumCurve** - Caso o trecho da pista seja uma curva qual tamanho ela deve ter para ser considerada uma curva média, caso o comprimento do trecho seja menor que esse valor então ele será considerado uma curva curta. (unidade de medida pulsos do encoder)
+
+### PIDVel
+
+**Kp,KI,KD** - São as constantes do controlador PID e devem ser ajustadas de modo que o robô percorra a pista o mais rápido possível, no caso do PIDVel esses parâmetros estão relacionados com a velocidade linear do robô.
+
+### PIDRot
+
+**Kp,KI,KD** - São as constantes do controlador PID e devem ser ajustadas de modo que o robô percorra a pista o mais rápido possível, no caso do PIDRot esses parâmetros estão relacionados com a velocidade rotacional do robô.
+
+**Krot** - Esse parâmetro serve para dizer ao controlador PID qual velocidade rotacional o robô deve de ter com base no quão fora da linha o robô está, sendo assim dependendo desse valor o robô vai girar mais rápidamente ou lentamente para corrigir um erro.
+
+### Speed
+
+**MPR** - Quantidade de "pulsos" que o encoder precisa enviar ao microcontrolador para ele considerar que a roda deu uma volta.
+
+**Max** - Duty cycle máximo que o microcontrolador será permitido de colocar no PWM dos motores em porcentagem.
+
+**Min** - Duty cycle mínimo que o microcontrolador será permitido de colocar no PWM dos motores em porcentagem (aceita valores negativos).
+
+**Base** - Duty cycle base para ser adicionado ao valor calculado no pid com o intuito de aumentar a velocidade linear, entretanto atualmente isso não é muito necessário, pois a velocidade linear é controlada pelo PID linear.
+
+**Long_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta longa, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
+
+**Medium_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta média, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
+
+**Short_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta curta, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
+
+**Long_Curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva longa, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
+
+**Medium_Curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva média, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
+
+**Short_Curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva curta, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
