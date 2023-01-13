@@ -1,0 +1,11 @@
+# Introdução
+O robô seguidor de linha utiliza sensores IR (infravermelho) para identificar uma linha branca em meio de uma plataforma preta, assim utilizando os seus 8 sensores frontais ele determina a posição em que ele está em relação à linha com base nos dados recebidos pelos sensores IR e com base na posição ele acionará os motores de modo que ele possa retornar para a pista, a forma como os motores deverão ser acionados dependerá do controlador PID (Proporcional-Integral-Derivativo) pois ele fará com que o robô ao sair da pista gire rapidamente de volta pra ela e quanto mais ele sair da pista mais rápido ele vai girar para tentar voltar, além disso, o controlador PID é capaz de controlar a velocidade do robô assim através da dashboard a velocidade dele pode ser definida e o controlador fará com que o robô alcance essa velocidade.
+
+Além disso, o robô utiliza sensores laterais e encoders para definir os trechos de cada pista e a posição do robô na pista para que ele possa utilizar parâmetros adequados para cada trecho, com isso o segue-linha será capaz de mapear a pista e utilizar os dados obtidos no mapeamento para aumentar a velocidade nos locais adequados, além de poder indicar o seu estado e o trecho da pista em que ele está utilizando o seu led frontal.
+
+Dessa forma, para utilizar o robô basta ligá-lo pela chave liga/desliga e agurdar a calibração iniciar, quando a calibração iniciar o led frontal do robô ligará o led frontal com a cor azul e isso indicará que os sensores frontais devem ser calibrados, após isso o led frontal ficará vermelho indicando que os sensores laterais devem ser calibrados e por fim o robô inicializará o seu sistema e quando o led frontal apagar significa que o robô está inicializado e pronto para começar a operar, assim para que o robô comece a operar basta pressionar o botão de boot do robô que está no seu lado esquerdo. Depois disso, o robô começará a funcionar de acordo com o modo de funcionamento em que ele estiver que serão discutidos nos próximos tópicos.
+
+
+
+
+ 
