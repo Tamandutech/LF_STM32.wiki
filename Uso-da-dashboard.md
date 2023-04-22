@@ -93,15 +93,17 @@ Atualmente cada registro do mapeamento possui 7 informações que são:
 
 **Média dos encoders(pulsos)** - Quantidade de pulsos do encoder necessários para alcançar a marcação na pista relativa à esse registro, começando a contar à partir da primeira marcação da pista, no caso o valor utilizado se refere à média de pulsos do encoder da roda direita e esquerda para alcançar essa marcação no modo mapeamento na prática esses valores podem mudar um pouco pois o robô estará com velocidades maiores e não percorrerá a pista da mesma maneira, assim para identificar um trecho da pista são utilizados dois registros (marcações), uma marcação para o início do trecho e outra para o fim, sendo que as informações sobre o trecho estarão contidas na marcação de fim do trecho.
 
-**Tempo (ms)** - O tempo que leva para o robô alcançar a marcação relativa a esse registro contando à partir da marcação inicial da pista, esse tempo se refere ao tempo que levou para o robô ler essa marcação no modo mapeamento e é refistrado em milissegundos.
+**Tempo (ms)** - O tempo que leva para o robô alcançar a marcação relativa a esse registro contando à partir da marcação inicial da pista, esse tempo se refere ao tempo que levou para o robô ler essa marcação no modo mapeamento e é registrado em milissegundos.
 
 **Encoder direito (pulsos)** -  Quantidade de pulsos do encoder direito necessários para alcançar a marcação na pista relativa à esse registro, começando a contar à partir da primeira marcação da pista, esse valor se refere ao obtido no modo mapeamento.
 
 **Encoder esquerdo (pulsos)** - Quantidade de pulsos do encoder esquerdo necessários para alcançar a marcação na pista relativa à esse registro, começando a contar à partir da primeira marcação da pista, esse valor se refere ao obtido no modo mapeamento.
 
 **Status** - Informa o estado do robô naquele trecho da pista que pode ser reta(1) ou curva(0), também pode informar outros tipos de estados para o robô, entretanto o padrão é reta ou curva.
+Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de status de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o status de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
 **TrackStatus** - Informa o tipo de trcho da pista, sendo eles Reta Longa (0), Reta Média (1), Reta Curta (2), Curva Longa (3), Curva Média (4) ou Curva Curta (5).
+Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de status de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o status de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
 
 As funções de cada botão dessa página são listadas abaixo:
