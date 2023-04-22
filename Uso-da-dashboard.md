@@ -100,10 +100,12 @@ Atualmente cada registro do mapeamento possui 7 informações que são:
 **Encoder esquerdo (pulsos)** - Quantidade de pulsos do encoder esquerdo necessários para alcançar a marcação na pista relativa à esse registro, começando a contar à partir da primeira marcação da pista, esse valor se refere ao obtido no modo mapeamento.
 
 **Status** - Informa o estado do robô naquele trecho da pista que pode ser reta(1) ou curva(0), também pode informar outros tipos de estados para o robô, entretanto o padrão é reta ou curva.
+
 Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de status de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o status de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
-**TrackStatus** - Informa o tipo de trcho da pista, sendo eles Reta Longa (0), Reta Média (1), Reta Curta (2), Curva Longa (3), Curva Média (4) ou Curva Curta (5).
-Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de status de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o status de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
+**TrackStatus** - Informa o tipo de trecho da pista, sendo eles Reta Longa (0), Reta Média (1), Reta Curta (2), Curva Longa (3), Curva Média (4) ou Curva Curta (5). Logo, para que o Trackstatus funcione o status deve ser coerente, ou seja, se o status for curva(0) o Trackstatus deverá ser algum tipo de curva e o mesmo vale para reta, caso contrário o robô utilizará uma velocidade padrão que também é definida na dashboard, entretanto se o status e Trackstatus forem definidos corretamente essa velocidade padrão não precisará ser utilizada.
+
+Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de Trackstatus de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o Trackstatus de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
 
 As funções de cada botão dessa página são listadas abaixo:
