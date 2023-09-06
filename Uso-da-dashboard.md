@@ -150,11 +150,23 @@ Atualmente cada registro do mapeamento possui 7 informações que são:
 
 **Offset** - Quantidade de pulsos em que a marcação deve ser deslocada, caso seja positiva a marcação ficará mais para frente e se for negativo a marcação ficará mais para trás.
 
-**Status** - Informa o estado do robô naquele trecho da pista que pode ser reta(1) ou curva(0), também pode informar outros tipos de estados para o robô, entretanto o padrão é reta ou curva.
+**Status** - Informa o estado do robô naquele trecho da pista que pode ser **reta(1)** ou **curva(0)**, também pode informar outros tipos de estados para o robô, entretanto o padrão é reta ou curva.
 
 Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de status de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o status de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
-**TrackStatus** - Informa o tipo de trecho da pista, sendo eles Reta Longa (0), Reta Média (1), Reta Curta (2), Reta extra longa (11), Curva Longa (3), Curva Média (4), Curva Curta (5), Curva extra longa (12), Zigzag (6 - tipo de curva) ou trecho especial (7). Logo, para que o Trackstatus funcione o status deve ser coerente, ou seja, se o status for curva(0) o Trackstatus deverá ser algum tipo de curva e o mesmo vale para reta, caso contrário o robô utilizará uma velocidade padrão que também é definida na dashboard, entretanto se o status e Trackstatus forem definidos corretamente essa velocidade padrão não precisará ser utilizada.
+**TrackStatus** - Informa o tipo de trecho da pista, sendo eles 
+- Reta Longa (0), 
+- Reta Média (1), 
+- Reta Curta (2), 
+- Reta extra longa (11) - NÃO identificado automaticamente,
+- Curva Longa (3), 
+- Curva Média (4), 
+- Curva Curta (5), 
+- Curva extra longa (12) - NÃO identificado automaticamente, 
+- Zigzag (6 - tipo de curva) - NÃO identificado automaticamente
+- Trecho especial (7) - NÃO identificado automaticamente. 
+
+**Obs:** Logo, para que o Trackstatus funcione o status deve ser coerente, ou seja, se o status for curva(0) o Trackstatus deverá ser algum tipo de curva e o mesmo vale para reta, caso contrário o robô utilizará uma velocidade padrão que também é definida na dashboard, entretanto se o status e Trackstatus forem definidos corretamente essa velocidade padrão não precisará ser utilizada.
 
 Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de Trackstatus de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o Trackstatus de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
