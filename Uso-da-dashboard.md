@@ -31,6 +31,8 @@ A função de cada um dos parâmetros será descrita abaixo separando-os por cla
 
 **MarkstoStop** - Marcações direita que o robô precisa ler para parar o normal é que sejam duas mas como o robô pode ler marcações incorretamente pode ser interessante colocar mais.
 
+**MarkstoMean** - Número de leituras que serão feitas para o cálculo das médias que serão utilizadas para a identificação de marcações laterais.
+
 **PulsesBeforeCurve** - O quanto antes de uma curva o robô começará a desacelarar a unidade de medida desse parâmetro são os pulsos do encoder que a conversão para mm depende do tamanho da roda e de algumas carcterísticas dos encoders e motores. (isso só vale se o robô estiver numa reta antes de entrar na curva)
 
 **PulsesAfterCurve** - O quanto depois de terminar uma curva o robô começará a desacelarar a unidade de medida desse parâmetro são os pulsos do encoder que a conversão para mm depende do tamanho da roda e de algumas carcterísticas dos encoders e motores. (isso só vale se o robô entrar numa reta depois de terminar a curva)
@@ -146,11 +148,13 @@ Atualmente cada registro do mapeamento possui 7 informações que são:
 
 **Encoder esquerdo (pulsos)** - Quantidade de pulsos do encoder esquerdo necessários para alcançar a marcação na pista relativa à esse registro, começando a contar à partir da primeira marcação da pista, esse valor se refere ao obtido no modo mapeamento.
 
+**Offset** - Quantidade de pulsos em que a marcação deve ser deslocada, caso seja positiva a marcação ficará mais para frente e se for negativo a marcação ficará mais para trás.
+
 **Status** - Informa o estado do robô naquele trecho da pista que pode ser reta(1) ou curva(0), também pode informar outros tipos de estados para o robô, entretanto o padrão é reta ou curva.
 
 Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de status de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o status de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
-**TrackStatus** - Informa o tipo de trecho da pista, sendo eles Reta Longa (0), Reta Média (1), Reta Curta (2), Curva Longa (3), Curva Média (4) ou Curva Curta (5). Logo, para que o Trackstatus funcione o status deve ser coerente, ou seja, se o status for curva(0) o Trackstatus deverá ser algum tipo de curva e o mesmo vale para reta, caso contrário o robô utilizará uma velocidade padrão que também é definida na dashboard, entretanto se o status e Trackstatus forem definidos corretamente essa velocidade padrão não precisará ser utilizada.
+**TrackStatus** - Informa o tipo de trecho da pista, sendo eles Reta Longa (0), Reta Média (1), Reta Curta (2), Reta extra longa (11), Curva Longa (3), Curva Média (4), Curva Curta (5), Curva extra longa (12), Zigzag (6 - tipo de curva) ou trecho especial (7). Logo, para que o Trackstatus funcione o status deve ser coerente, ou seja, se o status for curva(0) o Trackstatus deverá ser algum tipo de curva e o mesmo vale para reta, caso contrário o robô utilizará uma velocidade padrão que também é definida na dashboard, entretanto se o status e Trackstatus forem definidos corretamente essa velocidade padrão não precisará ser utilizada.
 
 Um trecho da pista será definido por duas marcações, uma para o início do trecho e outra para o fim dele, sendo assim as informações de Trackstatus de um determinado trecho estarão na marcação no fim do trecho. Logo, ao alterar o Trackstatus de uma marcação o que estará sendo alterado é o trecho que vem antes da marcação.
 
