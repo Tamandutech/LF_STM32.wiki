@@ -8,8 +8,9 @@ A comunicação com o robô é feita pelo navegador usando a Web Bluetooth API d
 * Ler e alterar parâmetros do robô
 * Editar ou criar o mapeamento da pista 
 * Informar a tensão da bateria
+* Gerar gráficos com os dados obtidos pelos sensores do robô
+* Salvar parâmetros do robô e mapeamento da pista na nuvem
 
-No futuro pretendemos adicionar mais recursos como controlar algumas funções do robô ou gerar gráficos com os dados obtidos pelos sensores do robô.
 # Como usar a dashboard
 Ela pode ser acessada nesse link:
 
