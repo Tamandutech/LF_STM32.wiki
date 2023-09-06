@@ -21,7 +21,9 @@ A página inicial é essa mostrada na figura abaixo:
 
 Nela aparecem no canto superior três ícones sendo o mais a esquerda o botão para se conectar à algum dispositivo bluetooth, no caso o robô, o do meio para verificar a tensão da bateria e o último serve para fazer login na dashboard, pois apenas usuários que logarem com uma conta do github que faça parte da organização Tamandutech poderão acessar as funcionalidades do site. Dessa forma, após o login o usuário poderá interagir com as outras páginas do site que podem ser acessadas pelo menu lateral, que é exibido ou ocultado quando os três traços no canto superior esquerdo do site é clicado, nesse menu existem dois itens principais o início que leva para a página inicial e robô ao clicar em robô aparecerá dois subitens que são parâmetros e mapeamento.
 ## Parâmetros
-O robô possue vários parâmetros que podem ser facilmente criados no código principal de acordo com a necessidade e através deles que os ajustes para tornar o robô o mais competitivo possível durante a competição são feitos, existem vários tipos de parâmetros que são separados em classes baseadas nas classes do código principal sendo atualmente 4 classes de parâmetros que são: slatmarks (parâmetros de mapeamento), PIDVEL (parâmetros do PID da velocidade linear), PIDRot (parâmetros do PID da velocidade rotacional) e speed (parâmetros de velocidade do robô).
+O robô possui vários parâmetros que podem ser facilmente criados no código principal de acordo com a necessidade e através deles que os ajustes para tornar o robô o mais competitivo possível durante a competição são feitos, existem vários tipos de parâmetros que são separados em classes baseadas nas classes do código principal sendo atualmente 7 classes de parâmetros que são: slatmarks (parâmetros de mapeamento), PIDVEL (parâmetros do PID da velocidade linear), PIDRot (parâmetros do PID da velocidade rotacional) e speed (parâmetros de velocidade do robô), RobotStatus (parâmetros para habilitar ou desabilitar recursos do robô), PIDClassic (parâmetros do PID básico do robô) e PIDIR (parâmetros do PID do robô que calcula a velocidade rotacional necessária para ele corrigir o erro).
+Entretanto, nem todas as classes de PID estarão disponíveis na dashboard as classes disponíveis dependerão do tipo de PID selecionado para o robô, caso o PID básico seja selecionado apenas a classe de PIDClassic estará disponível, porém se o PID linear e rotacional for selecionado todas as classes de PID estarão disponíveis menos a classe PIDClassic.
+
 A função de cada um dos parâmetros será descrita abaixo separando-os por classe:
 ### SlatMarks
 
@@ -51,6 +53,22 @@ A função de cada um dos parâmetros será descrita abaixo separando-os por cla
 
 **Krot** - Esse parâmetro serve para dizer ao controlador PID qual velocidade rotacional o robô deve de ter com base no quão fora da linha o robô está, sendo assim dependendo desse valor o robô vai girar mais rápidamente ou lentamente para corrigir um erro.
 
+### PIDClassic
+As constantes do PIDClassic Kp e Kd devem ser ajustadas de modo que o robô percorra a pista o mais rápido possível.
+**Kp_IRline,Kd_IRline** - Constantes do PID para as retas curta, média e longa.
+
+**Kp_IRCurve,Kd_IRCurve** - Constantes do PID para as curvas médias.
+
+**Kp_IRShortCurve,Kd_IRShortCurve** - Constantes do PID para as curvas curtas.
+
+**Kp_IRZigZag,Kd_IRZigZag** - Constantes do PID para o zigzag.
+
+**Kp_IRXLongLine,Kd_IRXLongLine** - Constantes do PID para as retas extra longas.
+
+**Kp_IRLongCurve,Kd_IRLongCurve** - Constantes do PID para as curvas longas.
+
+**Kp_IRXLongCurve,Kd_IRXLongCurve** - Constantes do PID para as curvas extra longas.
+
 ### Speed
 
 **MPR** - Quantidade de "pulsos" que o encoder precisa enviar ao microcontrolador para ele considerar que a roda deu uma volta.
@@ -59,7 +77,35 @@ A função de cada um dos parâmetros será descrita abaixo separando-os por cla
 
 **Min** - Duty cycle mínimo que o microcontrolador será permitido de colocar no PWM dos motores em porcentagem (aceita valores negativos).
 
-**Base** - Duty cycle base para ser adicionado ao valor calculado no pid com o intuito de aumentar a velocidade linear, entretanto atualmente isso não é muito necessário, pois a velocidade linear é controlada pelo PID linear.
+**PWM_initial_accel** - aceleração que o robô utilizará na arrancada (até a marcação inicial), a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM por segundo.
+
+**PWM_accel** - aceleração que o robô utilizará na pista, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM por segundo.
+
+**PWM_desaccel** - desaceleração que o robô utilizará na pista, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM por segundo.
+
+**PWM_initial_speed** - Velocidade que o robô utilizará no trecho inicial da pista (antes da primeira marcação), a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**Pwm_Long_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta longa, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_Medium_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta média, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_Short_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta curta, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_XLong_curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva extra longa, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_Long_curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva longa, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_Medium_curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva média, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_Short_curve** - Velocidade que o robô utilizará nos trechos da pista identificados como curva curta, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_ZigZag** - Velocidade que o robô utilizará nos trechos da pista identificados como zigzag, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_SpecialTrack** - Velocidade que o robô utilizará nos trechos da pista identificados como especial servindo para trechos específicos da pista, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_DefaultSpeed** - Velocidade que o robô utilizará nos trechos da pista identificados como padrão, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
+
+**PWM_Tunning_speed** - Velocidade que o robô utilizará no modo tuning, a unidade de medida desse parâmetro é a porcentagem do duty cycle do PWM.
 
 **Long_line** - Velocidade que o robô utilizará nos trechos da pista identificados como reta longa, a unidade de medida desse parâmetro é rpm, sendo a soma das velocidades de cada roda em rpm.
 
